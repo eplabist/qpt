@@ -1395,11 +1395,11 @@ html[data-theme="dark"] .home-site-header .theme-toggle:hover {
     if(!list) return;
 
     var schedule={
-      Monday:[['9:00–11:00','BTech. CSE 2']],
-      Tuesday:[['2:00–4:00','BTech. CSE 1']],
-      Wednesday:[['9:00–11:00','BTech. ECE']],
-      Thursday:[['9:00–11:00','BTech. ECE'],['2:00–4:00','BTech. CSE 1']],
-      Friday:[['9:00–11:00','BTech. CSE 2']],
+      Monday:[[]],
+      Tuesday:[[]],
+      Wednesday:[[]],
+      Thursday:[[]],
+      Friday:[[]],
       Saturday:[], Sunday:[]
     };
     var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];

@@ -11,17 +11,8 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 
 // Dynamic "Today in the Lab" timetable. Entries are transcribed from the supplied timetable.
-const weeklyLabSchedule = {
-  Monday: [{ time: "9:00 – 11:00", group: "CSE2", instructor: "Dr. Shiju. E" }],
-  Tuesday: [{ time: "2:00 – 4:00", group: "CSE1", instructor: "Dr. Shiju. E" }],
-  Wednesday: [{ time: "9:00 – 11:00", group: "ECE", instructor: "Dr. Shiju. E" }],
-  Thursday: [
-    { time: "9:00 – 11:00", group: "ECE", instructor: "Dr. Shiju. E" },
-    { time: "2:00 – 4:00", group: "CSE1", instructor: "Dr. Shiju. E" }
-  ],
-  Friday: [{ time: "9:00 – 11:00", group: "CSE2", instructor: "Dr. Shiju. E" }],
-  Saturday: [], Sunday: []
-};
+const weeklyLabSchedule = {Monday:[],Tuesday:[],Wednesday:[],Thursday:[],Friday:[],Saturday:[],Sunday:[]};
+let timetableLoadMessage = 'Loading timetable…';
 
 function parseSessionStart(timeText){
   const m = timeText.match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/);
@@ -29,7 +20,7 @@ function parseSessionStart(timeText){
   let hour = Number(m[1]), minute = Number(m[2]);
   // Timetable notation uses 9:00–11:00 for AM and 2:00–4:00 for PM.
   // Treat the 2:00 session as 14:00 so chronological sorting is correct.
-  if(hour === 2) hour = 14;
+  if(hour === 2 && !timeText.startsWith("02:")) hour = 14;
   return {hour, minute};
 }
 
@@ -103,6 +94,14 @@ function renderTodayLab() {
   if (dateBlock) {
     dateBlock.innerHTML = `<span class="today-date-day">${now.getDate()}</span><span class="today-date-month">${now.toLocaleDateString("en-US", {month:"short"}).toUpperCase()}</span><span class="today-date-weekday">${day.toUpperCase()}</span>`;
   }
+  if (timetableLoadMessage) {
+    if (statusEl) statusEl.textContent = timetableLoadMessage;
+    listEl.replaceChildren(Object.assign(document.createElement('div'), {className:'today-empty', textContent:timetableLoadMessage}));
+    if (upcomingList) upcomingList.textContent = timetableLoadMessage;
+    if (upcomingToggle) upcomingToggle.hidden = true;
+    if (upcomingWrap) upcomingWrap.hidden = true;
+    return;
+  }
   if (statusEl) statusEl.textContent = sessions.length ? `${sessions.length} lab session${sessions.length > 1 ? "s" : ""} scheduled today` : "No lab sessions scheduled today";
   listEl.innerHTML = sessions.length ? sessions.map(session => {
     const times = String(session.time).split(/\s*[–—-]\s*/);
@@ -122,8 +121,8 @@ function renderTodayLab() {
     const startHour = Number(String(rawStart).match(/^(\d{1,2})/)?.[1] || 0);
     const endHour = Number(String(rawEnd).match(/^(\d{1,2})/)?.[1] || 0);
     // The lab timetable's 2:00–4:00 slots are afternoon sessions; 9:00–11:00 slots are morning sessions.
-    const startPeriod = /PM/i.test(rawStart) ? "PM" : /AM/i.test(rawStart) ? "AM" : (startHour >= 12 || startHour === 2 || startHour === 3 || startHour === 4) ? "PM" : "AM";
-    const endPeriod = /PM/i.test(rawEnd) ? "PM" : /AM/i.test(rawEnd) ? "AM" : (endHour === 12 || endHour === 1 || endHour === 2 || endHour === 3 || endHour === 4) && startPeriod === "PM" ? "PM" : startPeriod;
+    const startPeriod = /PM/i.test(rawStart) ? "PM" : /AM/i.test(rawStart) ? "AM" : (startHour >= 12 || (!rawStart.startsWith("0") && [2,3,4].includes(startHour))) ? "PM" : "AM";
+    const endPeriod = /PM/i.test(rawEnd) ? "PM" : /AM/i.test(rawEnd) ? "AM" : endHour >= 12 ? "PM" : (!rawEnd.startsWith("0") && startPeriod === "PM" && endHour <= 4) ? "PM" : "AM";
     const to24Hour = (raw, period) => {
       const m = String(raw || "").trim().match(/^(\d{1,2})(?::(\d{2}))?/);
       if (!m) return null;

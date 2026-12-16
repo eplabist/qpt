@@ -1,0 +1,7 @@
+export const experiments=['Diffraction Grating','Refractive Index of Prism','Photoelectric Effect','Circular Coil','Newton’s Rings','Diffraction of Laser','Energy Bandgap of Semiconductor','P-N Junction Diode Characteristics'];
+export const experimentIds=['1','2A','2B','3','4','5','6','7','8'];
+export const experimentTitle=id=>id==='2A'?'Refractive Index of Prism — Part A: Angle of Prism':id==='2B'?'Refractive Index of Prism — Part B: Minimum Deviation':experiments[Number(id)-1];
+export const rotation=(groups,first=1)=>Array.from({length:4},(_,w)=>({note:'',cells:Array.from({length:groups},(_,g)=>String(first+(w+g)%4))}));
+// Split each prism rotation into two sessions; other groups have reserve time in the second session.
+export const make=groups=>[{note:'Lab orientation and group formation',cells:[]},...rotation(groups).flatMap(w=>w.cells.includes('2')?[{note:'',cells:w.cells.map(v=>v==='2'?'2A':v)},{note:'',cells:w.cells.map(v=>v==='2'?'2B':'Reserve')}]:[w]),{note:'Cycle 1 — Makeup lab',cells:[]},...rotation(groups,5),{note:'Cycle 2 — Makeup lab',cells:[]}];
+export function table(head,rows){const t=document.createElement('table');t.className='schedule-table';const h=t.createTHead().insertRow();head.forEach(v=>{const c=document.createElement('th');c.textContent=v;h.append(c)});const b=t.createTBody();rows.forEach(r=>{const tr=b.insertRow();r.forEach(v=>tr.insertCell().textContent=v)});return t;}

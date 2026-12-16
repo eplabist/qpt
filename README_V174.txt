@@ -1,0 +1,1 @@
+Simplified student management. Existing classes collection represents programmes (no rules changes). Existing records remain readable; editing replaces old fields. Create programmes and batches before importing using the new CSV template. Roll uniqueness scoped to programme/year/semester; existing IDs retained on edit. No live Firebase testing performed.

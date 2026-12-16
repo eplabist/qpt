@@ -1,0 +1,1 @@
+V175: Removes batch entry, management, filters and CSV column. Semester is a positive safe integer. Existing batch documents remain untouched; editing a student replaces the record without batchId. Existing Firebase rules unchanged. Run python -m http.server 8000 from this folder.

@@ -80,44 +80,24 @@ body{overflow-anchor:none!important;font-synthesis:none;}
 /* Keep eyebrow labels, descriptive text, and any nested subheadings untouched. */
 </style>
 
-</head>
+<style id="reference-roster-v180-1">
+#roster,#experiments{border:0!important;background:transparent!important;overflow-x:auto}
+#roster .schedule-table,#experiments .schedule-table{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;font-family:"Times New Roman",Times,serif;background:#fff!important;color:#000!important;border:2px solid #000!important}
+#roster .schedule-table{min-width:calc(0px + 100%)}
+#roster .schedule-table th,#roster .schedule-table td,#experiments .schedule-table th,#experiments .schedule-table td{border:1.5px solid #000!important;background:#fff!important;color:#000!important;padding:3px 5px!important;font-family:"Times New Roman",Times,serif;font-size:15px;line-height:1.15;letter-spacing:0;text-align:center;vertical-align:middle;width:auto;text-transform:none}
+#roster .schedule-table th.group-heading,#roster .group-numbers th:not(.diagonal):not(.weeks-side),#roster .schedule-table td.special-session{color:#c00000!important;font-weight:bold;text-transform:uppercase}
+#roster .schedule-table th.week-number,#roster .schedule-table th.weeks-side{color:#0000b0!important;font-weight:bold}
+#roster .weeks-side span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block}
+#roster .schedule-table th.diagonal{width:42px;background:linear-gradient(to bottom right,transparent 48.5%,#000 49.5%,#000 50.5%,transparent 51.5%),linear-gradient(to top right,transparent 48.5%,#000 49.5%,#000 50.5%,transparent 51.5%),#fff!important}
+#roster .schedule-table a,#experiments .schedule-table a{color:#000!important;text-decoration:none}#roster a:hover,#experiments a:hover{text-decoration:underline}
+#experiments .schedule-table th{font-weight:bold;text-transform:uppercase}#experiments .schedule-table th:first-child{width:20%}
+#experiments{margin-top:12px}#term{font-family:"Times New Roman",Times,serif;text-align:center;font-size:22px;margin:28px 0 14px}
+@media screen and (max-width:700px){#roster .schedule-table{min-width:420px}#experiments .schedule-table{min-width:320px}}
+@media print{#roster,#experiments{overflow:visible}#roster .schedule-table,#experiments .schedule-table{min-width:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}#roster tr,#experiments tr{break-inside:avoid}}
+</style></head>
 <body class="schedule-page">
 <header><div class="brand"><div class="brand-mark" aria-hidden="true"><img src="infinity-logo.png" alt=""></div><div><div class="brand-title">qpt Lab</div></div></div><nav><a href="index.html">Home</a><a href="index.html#experiments">Experiments</a></nav></header>
-<main>
-<div class="eyebrow">FOUNDATION OF QUANTUM AND PHOTONIC TECHNOLOGIES LAB</div>
-<h1 class="title">Lab Schedule</h1>
-<p class="intro">Find the experiment sequence for your batch and cycle without searching through the complete schedule. Select your batch below, then switch between Cycle 1 and Cycle 2.</p>
-<section class="toolbar"><div class="toolbar-label">Select your batch</div><div class="toolbar-controls"><div class="filters"><button class="filter active" data-batch="ECE">BTech. ECE</button><button class="filter" data-batch="CSE1">BTech. CSE 1</button><button class="filter" data-batch="CSE2">BTech. CSE 2</button></div><div class="student-search-inline"><div class="student-search-label">Find your schedule</div><div class="student-search-row"><input id="studentSearch" type="search" placeholder="Search student name..." autocomplete="off" aria-label="Search student name"><button id="clearSearch" type="button">Clear</button></div></div></div><div class="search-hint">Type a student's name to show only their experiment sequence.</div></section>
-<section><div class="cyclebar"><h2 class="cycle-title" id="batchTitle">BTech. ECE</h2><div class="cycle-tabs"><button class="cycle active" data-cycle="1">Cycle 1</button><button class="cycle" data-cycle="2">Cycle 2</button></div></div><div class="meta" id="count"></div><div class="table-wrap"><table class="schedule-table"><thead><tr><th>No.</th><th>Student Name</th><th>Lab 1</th><th>Lab 2</th><th>Lab 3</th><th>Lab 4</th></tr></thead><tbody id="scheduleBody"></tbody></table></div></section>
-<div class="actions"><a class="action primary" href="Btech_ECE_CSE_Lab_Schedule_Odd_sem_2026_2027.pdf" target="_blank">Open Full Schedule PDF →</a><a class="action" href="index.html">← Back to Lab Home</a></div>
-<p class="note">This interactive view is derived from the supplied Odd Semester 2026–2027 lab schedule. The experiment numbers and student allocations are shown as provided in the original document.</p>
-</main>
-<script>
-const data={
-ECE:{name:'BTech. ECE',cycles:{
-1:[['Abhishek Sunil','1','2.a','3','4'],['Bharadwaj Pradeep','1','2.a','3','4'],['Chembukuri Vamsi','1','2.a','3','4'],['Chris George','1','2.a','3','4'],['Devaj Deepak','1','2.a','3','4'],['Dharmala Shri Dharshini Reddy','1','2.a','3','4'],['Gautham P Nair','2.a','3','4','1'],['Jai Vishnu A','2.a','3','4','1'],['Krishna Renish','2.a','3','4','1'],['Lijesh D R','2.a','3','4','1'],['Merin Sabu','2.a','3','4','1'],['Nandhana H','2.a','3','4','1'],['Neha S','3','4','1','2.a'],['P. Padmasri','3','4','1','2.a'],['Rishi B Raj','3','4','1','2.a'],['Rishiraj R','3','4','1','2.a'],['Shivanadh P S','3','4','1','2.a'],['Sreelakshmi Vidyanand','3','4','1','2.a'],['Sriparvathi.S','4','1','2.a','3'],['Suryanarayanan A','4','1','2.a','3'],['Vallepu V K Suryateja Srikari','4','1','2.a','3'],['Vanamala Sai Vinay','4','1','2.a','3'],['Yenamala Mahesh Babu','4','1','2.a','3']],
-2:[['Abhishek Sunil','2.b','5','6','7'],['Bharadwaj Pradeep','2.b','5','6','7'],['Chembukuri Vamsi','2.b','5','6','7'],['Chris George','2.b','5','6','7'],['Devaj Deepak','2.b','5','6','7'],['Dharmala Shri Dharshini Reddy','2.b','5','6','7'],['Gautham P Nair','5','6','7','2.b'],['Jai Vishnu A','5','6','7','2.b'],['Krishna Renish','5','6','7','2.b'],['Lijesh D R','5','6','7','2.b'],['Merin Sabu','5','6','7','2.b'],['Nandhana H','5','6','7','2.b'],['Neha S','6','7','2.b','5'],['P. Padmasri','6','7','2.b','5'],['Rishi B Raj','6','7','2.b','5'],['Rishiraj R','6','7','2.b','5'],['Shivanadh P S','6','7','2.b','5'],['Sreelakshmi Vidyanand','6','7','2.b','5'],['Sriparvathi.S','7','2.b','5','6'],['Suryanarayanan A','7','2.b','5','6'],['Vallepu V K Suryateja Srikari','7','2.b','5','6'],['Vanamala Sai Vinay','7','2.b','5','6'],['Yenamala Mahesh Babu','7','2.b','5','6']] }},
-CSE1:{name:'BTech. CSE 1',cycles:{}},CSE2:{name:'BTech. CSE 2',cycles:{}}
-};
-const cse1=['Aarjjav S Dev','Abhimanyu S','Abhinav Jayan Pillai','Abhiraman N V','Aiswarya C','Akkireddy Spoorthi Reddy','Akshitha Prashanth Kumar','Alaka T P','Alen Ani Kurian','Anaswara S','Angel Sara Ebance','Anvika S','Arpitha Bijith','Athulya Murali Sindhu','Chris Gavin Gaulbert','Devendra Nayak','Dhanwin Sunil','G Varshitha','Hanna Susan Sheffy','Harsha Haridas','K Sohiti','Karthik Shibin','Lakshmi K P','Linford Limson','Madhavi Sharath','Mayookha S A','Nakshatra P','Nandana G Nair','Nisha B R','Nitha Vinod','ORATHEL ANU Tom','Parvathy Sudheev','Ramayanam Navadeep','Romeo Rose','Sivani B Sanjeev','Sreya Sarath','Sreya H','Srinithi Baburaj','Swathi Somakumar','T. Pooja Datta','Thapeta Geethanjali','Thoorpu Dharani','Thota Venkata Sai Adithya Ram','Veesam Durga Kishore Reddy','Vrindha Subi'];
-const cse2=['Aadithya . R','Abhinav Anilkumar','Abhinav Hari','Adithiya Baiju','Advaith S Krishna','Akshith Ajit Nair','Akshith M P','Anandha Krishnan C','Anjana Ramesh','Aswin Krishnan','Aswin Dev P','Aswini K','Bhadrapriya P','Bhagath Raj N T','Deva Nanda D','Devika S Nair','Dheeraj V','Emmanuel Jobi','Ethan Paul Ramesh','Gowrikrishna Krishna Sv','Harshvardhan Harish','Jerin Eldho Johnson','Kailasnath J P','Kaushik Suresh','Krishnatheertha D','Laksmipriya Anil','Malavika J','Mariam Jacob','Meenakshi Vineesh','Miriya Eldho','Muhammed Shirdhin Pp','Navaneeth Krishna','Navneeth R Pisharady','Nyvedh Krishna A Nair','Pranav A S','Reghna R Manoj','S VENKAT JAIDEEP REDDY','Sabarigirivasan C','Samson Saji','Sanjana M Asher','Showbitha S Kumar','Sreehari Siju','Vighnesh C Sanjay','Vishal Sathish','Gowri Nandhana'];
-function makeCycles(names){return {1:names.map((n,i)=>{let a=i<11?['1','2.a','3','4']:i<22?['2.a','3','4','1']:i<33?['3','4','1','2.a']:['4','1','2.a','3'];return [n,...a]}),2:names.map((n,i)=>{let a=i<11?['2.b','5','6','7']:i<22?['5','6','7','2.b']:i<33?['6','7','2.b','5']:['7','2.b','5','6'];return [n,...a]})}}
-data.CSE1.cycles=makeCycles(cse1); data.CSE2.cycles=makeCycles(cse2);
-let currentBatch='ECE',currentCycle=1,searchTerm='';
-function render(){
- const allRows=data[currentBatch].cycles[currentCycle];
- const rows=searchTerm?allRows.filter(r=>r[0].toLowerCase().includes(searchTerm.toLowerCase())):allRows;
- document.getElementById('batchTitle').textContent=data[currentBatch].name;
- document.getElementById('count').textContent=searchTerm?`${rows.length} matching student${rows.length===1?'':'s'} · Cycle ${currentCycle}`:`${rows.length} students · Cycle ${currentCycle}`;
- document.getElementById('scheduleBody').innerHTML=rows.length?rows.map((r,i)=>`<tr><td>${allRows.indexOf(r)+1}</td><td>${r[0]}</td><td class="lab1">${r[1]}</td><td class="${r[2].includes('2.')?'lab2b':'lab2'}">${r[2]}</td><td class="lab3">${r[3]}</td><td class="lab4">${r[4]}</td></tr>`).join(''):`<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No student found. Try another name.</td></tr>`;
- document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.batch===currentBatch));
- document.querySelectorAll('.cycle').forEach(b=>b.classList.toggle('active',Number(b.dataset.cycle)===currentCycle));
-}
-const searchInput=document.getElementById('studentSearch');
-searchInput.addEventListener('input',()=>{searchTerm=searchInput.value.trim();render()});
-document.getElementById('clearSearch').addEventListener('click',()=>{searchInput.value='';searchTerm='';searchInput.focus();render()});
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{currentBatch=b.dataset.batch;currentCycle=1;searchInput.value='';searchTerm='';render()}));document.querySelectorAll('.cycle').forEach(b=>b.addEventListener('click',()=>{currentCycle=Number(b.dataset.cycle);render()}));render();
-</script>
+<main><div class="eyebrow">FOUNDATION OF QUANTUM AND PHOTONIC TECHNOLOGIES LAB</div><h1 class="title">Lab Schedule</h1><p class="intro">Find your group and experiment rotation for the semester.</p><section class="toolbar"><div class="toolbar-label">Select programme</div><div class="filters" id="programmes"></div><p id="status" role="status">Loading published schedules…</p><label>Find your group by roll number <input id="roll" type="search" autocomplete="off"></label><p id="result" aria-live="polite"></p></section><h2 id="term"></h2><div class="table-wrap" id="roster"></div><h2>Experiment list</h2><div class="table-wrap" id="experiments"></div><div class="actions"><button class="action" id="print" disabled>Print / Save PDF</button><a class="action" href="index.html">← Back to Lab Home</a></div></main><style>.schedule-table th,.schedule-table td{text-align:center}.schedule-table td:first-child{width:auto}.schedule-table a{color:inherit}#roll{padding:10px;max-width:100%}@media print{header,footer,.toolbar,.actions{display:none!important}main{padding:0}.table-wrap{overflow:visible}.schedule-table{min-width:0}.schedule-table td,.schedule-table th{padding:5px}}</style><script type="module" src="schedule-public.js"></script>
 <footer><div class="footer-inner"><span class="footer-brand"><span class="footer-mark" aria-hidden="true"><img src="infinity-logo.png" alt=""></span><span>qpt Lab</span></span></div></footer>
 
 <style id="v30-header-height-refinement">

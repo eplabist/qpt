@@ -1,0 +1,192 @@
+/* V184.4 — shared admin presentation; no data or event changes. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f5f0;--surface:#f8f7f0;--ink:#111311;--muted:#555950;--line:#111;--accent:#174f38;--shadow:#111;--hover:#f06b9a;--control:#fff;--head:#efeee7;color-scheme:light}
+html[data-theme=dark]{--bg:#111713;--surface:#1c241e;--ink:#f5f5f0;--muted:#bac4bc;--line:#87958a;--accent:#a7d6b7;--shadow:#000;--hover:#f06b9a;--control:#151d17;--head:#29332b;color-scheme:dark}
+body{font:15px/1.6 'Playfair Display',Georgia,serif;background:var(--bg);color:var(--ink)}
+body>header{position:sticky;top:10px;z-index:30;display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin:10px 48px 0;padding:0;border:0;background:transparent;pointer-events:none}
+body>header>a{pointer-events:auto;display:flex;align-items:center;min-height:49px;padding:0 18px;background:#f8f7f0;color:#111;border:1px solid #111;border-radius:0;box-shadow:6px 6px 0 #000;font:700 13px/1.3 Manrope,Arial,sans-serif;text-decoration:none}
+body>header>a:hover{background:#f06b9a;color:#111}header img{width:31px;height:31px;object-fit:contain}
+main{width:calc(100% - 96px);max-width:1180px;margin:54px auto;padding:0;min-width:0}main.login{max-width:460px;margin:72px auto}
+h1{font:600 clamp(30px,4vw,48px)/1.15 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin:8px 0 16px}h2{font:600 26px/1.25 'Playfair Display',Georgia,serif;margin:30px 0 16px}h3{font:600 21px/1.3 'Playfair Display',Georgia,serif;margin:0 0 8px}.eyebrow{font:800 11px/1.4 Manrope,Arial,sans-serif;letter-spacing:.15em;color:var(--accent)}
+.login section,article,details{background:var(--surface);border:1px solid var(--line);border-radius:0;box-shadow:5px 5px 0 var(--shadow);padding:24px}.modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.modules article{display:flex;flex-direction:column;min-height:180px}.modules article p{margin:0 0 22px}.modules .manage-link{margin-top:auto;align-self:flex-start;padding:10px 12px;border:1px solid var(--line);background:var(--head);color:var(--ink);font:700 12px/1.4 Manrope,Arial,sans-serif;text-decoration:none}.modules .manage-link:hover{background:var(--hover);color:#111}
+label,summary{font-weight:600}input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid var(--line);border-radius:0;background:var(--control);color:var(--ink);font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+button:not(.attendance-dot):not(.dot){border:1px solid var(--line);border-radius:0;background:var(--ink);color:var(--bg);font:700 12px/1.4 Manrope,Arial,sans-serif;padding:11px 16px;box-shadow:3px 3px 0 var(--shadow);margin-bottom:5px}button.secondary:not(.attendance-dot):not(.dot){background:var(--surface);color:var(--ink)}button:not(.attendance-dot):not(.dot):hover:not(:disabled){background:var(--hover);color:#111}button:disabled{opacity:.5;cursor:not-allowed}.tabs [aria-pressed=true]{background:var(--hover)!important;color:#111!important;outline:1px solid var(--line);outline-offset:2px}
+.scroll{max-width:100%;overflow:auto;margin:16px 0;border:1px solid var(--line);background:var(--surface)}table{border-collapse:collapse;width:100%;background:var(--surface)}th,td{border:1px solid var(--line);padding:10px 12px}th{background:var(--head);font:700 12px/1.4 Manrope,Arial,sans-serif}td button:not(.attendance-dot):not(.dot){padding:6px 10px}td input,td select{min-width:85px!important}#status{overflow-wrap:anywhere}a{color:var(--accent)}.fields{gap:0 18px}.controls{margin:18px 0}.login form button{width:100%}
+@media(max-width:700px){body>header{margin:8px 12px 0;top:8px;gap:8px}body>header>a{padding:0 10px;font-size:11px;min-height:44px;box-shadow:3px 3px 0 #000}main{width:calc(100% - 32px);margin:36px auto}main.login{margin:44px auto}.modules{grid-template-columns:1fr;gap:16px}.login section,article,details{padding:16px}.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}h1{font-size:32px}}
+@media print{body>header{display:none!important}main{width:100%;margin:0;max-width:none}.scroll{overflow:visible;max-width:none}article,details,.login section{box-shadow:none}button{box-shadow:none!important}}
+
+/* V184.5 — login-only layout */
+body[data-page="login"] main.login{width:min(440px,calc(100% - 40px));max-width:440px;margin:clamp(36px,9vh,100px) auto 48px}
+body[data-page="login"] .login section{padding:clamp(24px,5vw,40px);box-shadow:8px 8px 0 var(--shadow)}
+body[data-page="login"] h1{font-size:clamp(34px,5vw,48px);margin:12px 0}
+body[data-page="login"] .login form{margin-top:28px}
+body[data-page="login"] .login label{font:700 13px/1.5 Manrope,Arial,sans-serif;margin:18px 0}
+body[data-page="login"] .login input{margin-top:8px;padding:14px 12px;font:500 15px/1.4 Manrope,Arial,sans-serif;min-height:48px}
+body[data-page="login"] .login form button{background:var(--hover);color:#111;min-height:48px;font-size:14px;margin-top:8px;box-shadow:5px 5px 0 var(--shadow)}
+body[data-page="login"] .login form button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+body[data-page="login"] #reset{display:block;margin:18px auto 0;padding:5px 0;background:transparent;color:var(--ink);border:0;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+body[data-page="login"] #status{font:500 12px/1.5 Manrope,Arial,sans-serif;text-align:center;margin:20px 0 0}
+
+/* V184.6 — QPT homepage drafting-grid sections, shared by the admin area.
+   Matches the public 38px dark backdrop and 56px cream panel grid.
+   Presentation only: no Firebase data, permissions or workflow changes. */
+body {
+  min-height: 100vh;
+  background-color: #111816;
+  background-image:
+    linear-gradient(to right, rgba(151,190,181,.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(151,190,181,.055) 1px, transparent 1px);
+  background-size: 38px 38px;
+  background-position: 0 0;
+  background-attachment: fixed;
+}
+main:not(.login) {
+  width: min(82vw, 1500px);
+  max-width: 1500px;
+  margin: 36px auto 64px;
+}
+.admin-panel, .login section, main details, main article {
+  /* Use the same bright panel palette even if the public theme is dark. */
+  --bg: #f7f5ed;
+  --surface: #f7f6f0;
+  --ink: #172323;
+  --muted: #485650;
+  --line: #bdc9c1;
+  --accent: #174f38;
+  --shadow: #111;
+  --control: #fff;
+  --head: #e7ebe5;
+  color-scheme: light;
+  color: var(--ink);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(24px, 3.2vw, 44px);
+  margin: 0 0 clamp(18px, 2.4vw, 30px);
+  background-color: #f7f5ed;
+  background-image:
+    linear-gradient(to right, rgba(91,105,98,.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91,105,98,.13) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: 0 0;
+  border: 1px solid rgba(196,211,202,.95);
+  border-left: 3px solid #238f81;
+  border-radius: 0;
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+/* Editorial section dividers: retain the existing headings, no duplicate labels. */
+.admin-panel > h1:first-child,
+.admin-panel > h2:first-child,
+.admin-panel > .eyebrow + h1,
+main article > h2:first-child,
+.login section > .eyebrow + h1 {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #172323;
+}
+.admin-panel > h2:first-child, main article > h2:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-panel > h2:first-child::before,
+main article > h2:first-child::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  background: #f06b9a;
+}
+.admin-panel > .scroll:first-child { margin-top: 0; }
+main details > summary { padding: 0; }
+main details[open] > summary { padding-bottom: 12px; border-bottom: 1px solid #172323; }
+/* Match the homepage's adjoining pale-grey feature tiles inside the dashboard. */
+.modules {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1px;
+  border: 1px solid #cdd3ca;
+  background: #cdd3ca;
+}
+.modules article {
+  margin: 0;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: #e7ebe5;
+  min-width: 0;
+  min-height: 180px;
+}
+.modules .manage-link { max-width: 100%; overflow-wrap: anywhere; }
+.modules article h3 { overflow-wrap: anywhere; }
+.admin-panel > :last-child, main article > :last-child { margin-bottom: 0; }
+main > #status:not(:empty), #workspace > #editor > #term {
+  color: #e7ebe5;
+  overflow-wrap: anywhere;
+}
+main > #status:empty { display: none; }
+.admin-panel .scroll, main article .scroll { max-width: 100%; }
+.admin-panel .fields, main details .fields { min-width: 0; }
+.admin-panel input, .admin-panel select, main details input, main details select { max-width: 100%; }
+body[data-page="login"] .login section {
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+@media(max-width:700px) {
+  body { background-size: 30px 30px; }
+  main:not(.login) { width: calc(100% - 32px); margin: 30px auto 44px; }
+  .admin-panel, .login section, main details, main article { padding: 20px 16px; }
+  .modules { grid-template-columns: 1fr; }
+  .modules article { min-height: 0; padding: 22px 16px; }
+  .admin-panel > h2:first-child, main article > h2:first-child { font-size: 23px; }
+}
+@media print {
+  body { background: #fff !important; color: #111; }
+  main:not(.login) { width: 100%; max-width: none; margin: 0; }
+  main > #status:not(:empty), #workspace > #editor > #term { color: #111; }
+  .admin-panel, .login section, main details, main article {
+    background: #fff !important;
+    border: 0;
+    box-shadow: none !important;
+    padding: 10px 0;
+    margin: 0 0 12px;
+  }
+  .admin-panel .scroll, main article .scroll { overflow: visible; }
+}
+
+
+/* Section frame rails inspired by the reference's labelled monitor border. */
+.qpt-frame-section{position:relative!important;box-sizing:border-box!important;border:1px solid #111!important;overflow:visible!important;padding-top:0!important;padding-bottom:0!important;}
+.qpt-frame-top{height:35px;display:flex;align-items:center;gap:9px;padding:0 9px;background:#f8f7f0;border-bottom:1px solid #111;box-sizing:border-box;color:#111;font:600 10px/1 "Manrope",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;}
+.qpt-frame-dot{display:inline-block;flex:0 0 12px;width:12px;height:12px;background:#f15b83;}
+.qpt-frame-label{white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;}
+.qpt-frame-lines{height:17px;flex:1;min-width:12px;background:repeating-linear-gradient(to bottom,#171717 0,#171717 1px,transparent 1px,transparent 4px);}
+.qpt-frame-square{width:25px;height:25px;flex:0 0 25px;border:1px solid #111;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#f8f7f0;}
+.qpt-frame-square:before{content:"";width:10px;height:10px;border:1px solid #111;box-shadow:3px 3px 0 -1px #f8f7f0,3px 3px 0 0 #111;}
+.qpt-frame-bottom{height:12px;display:flex;align-items:center;padding:0 9px;border-top:1px solid #111;background:#f8f7f0;box-sizing:border-box;}
+.qpt-frame-bottom:before{content:"";display:block;width:100%;height:5px;background:repeating-linear-gradient(to bottom,#171717 0,#171717 1px,transparent 1px,transparent 3px);}
+/* Keep content panels and their original internal spacing. */
+.qpt-frame-section > :not(.qpt-frame-top):not(.qpt-frame-bottom){margin-left:0; margin-right:0;}
+.qpt-frame-section > .section-heading:first-of-type{padding-top:24px;}
+.qpt-frame-section.content-block{margin-bottom:56px!important;}
+#today-lab.qpt-frame-section,#experiments.qpt-frame-section,#features.qpt-frame-section,#about.qpt-frame-section{padding-left:0!important;padding-right:0!important;}
+@media(max-width:700px){.qpt-frame-top{height:32px;gap:7px;padding:0 7px}.qpt-frame-label{font-size:11px!important;font-weight:700!important;max-width:55%}.qpt-frame-square{width:22px;height:22px;flex-basis:22px}.qpt-frame-section.content-block{margin-bottom:38px!important}}
+
+/* V184.7: actual homepage rails, with scoped overrides and cache-busted stylesheet. */
+html body {background:linear-gradient(to right,rgba(151,190,181,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(151,190,181,.055) 1px,transparent 1px),#111816!important;background-size:38px 38px!important;background-attachment:fixed!important;}
+html body main:not(.login){width:min(82vw,1500px);max-width:1500px;margin:36px auto 64px;padding:0;}
+html body main .qpt-frame-section{--panel-pad:clamp(16px,2.2vw,30px);padding:var(--panel-pad)!important;padding-top:0!important;padding-bottom:0!important;background-color:#f7f5ed!important;background-image:linear-gradient(to right,rgba(190,194,184,.38) 1px,transparent 1px),linear-gradient(to bottom,rgba(190,194,184,.38) 1px,transparent 1px)!important;background-size:56px 56px!important;border:1px solid #c4d3ca!important;border-left:3px solid #238f81!important;box-shadow:none!important;border-radius:0!important;color:#172323;}
+html body main .qpt-frame-top{height:54px;margin:0 calc(-1 * var(--panel-pad)) 20px!important;padding:0 16px;background:#f7f5ee;font-family:'Playfair Display',Georgia,serif;}
+html body main .qpt-frame-label{font-size:15px!important;max-width:65%;}
+html body main .qpt-frame-bottom{margin:20px calc(-1 * var(--panel-pad)) 0!important;height:14px;background:#f7f5ee;}
+html body main .qpt-frame-section > h2,html body main .qpt-frame-section > h3{margin-top:0;padding:0;border:0;}
+html body main .qpt-frame-section > h2::before{display:none;}
+html body main .qpt-frame-section > h2.qpt-frame-original,html body main .qpt-frame-section > h3.qpt-frame-original{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+html body main .modules{display:grid;gap:24px;background:transparent;border:0;}
+html body main .modules article.qpt-frame-section{display:flex;flex-direction:column;min-height:200px;margin:0;}
+html body main .modules article .qpt-frame-bottom{margin-top:20px!important;}
+html body main details.qpt-frame-section > summary{padding:16px 0;cursor:pointer;}
+html body main details.qpt-frame-section > summary .qpt-frame-top{display:inline-flex;width:calc(100% - 18px);margin:0!important;vertical-align:middle;border:0;background:transparent;padding:0 4px;height:35px;}
+html body main details.qpt-frame-section:not([open]){padding-bottom:0!important;}
+html body main .qpt-frame-section > .qpt-frame-top:first-child + .eyebrow{margin-top:0;}
+@media(max-width:700px){html body main:not(.login){width:calc(100% - 32px)}html body main .qpt-frame-top{height:44px;padding:0 8px}html body main .qpt-frame-label{font-size:11px!important}html body main .modules{grid-template-columns:1fr;gap:18px}}
+@media print{html body{background:#fff!important}html body main .qpt-frame-section{background:#fff!important;border:0!important;padding:8px 0!important}html body main .qpt-frame-top,html body main .qpt-frame-bottom{display:none!important}html body main .qpt-frame-section > .qpt-frame-original{position:static;width:auto;height:auto;clip-path:none;white-space:normal}}
